@@ -48,6 +48,22 @@
   .quote{margin-top:4px;font-size:.95rem}
   .quote span{color:var(--muted);font-size:.82rem;margin-left:4px}
 
+  .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+  .stats div{display:flex;align-items:baseline;gap:6px}
+  .stats b{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;line-height:1}
+  .stats b i{font-style:normal;color:var(--accent);font-size:.7em;margin-left:2px}
+  .stats span{font-size:.85rem;color:var(--muted);line-height:1.3}
+  .stats a{border-bottom:1px solid var(--line)}
+  .stats a:hover{border-color:var(--accent)}
+  @media (max-width:560px){.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{flex-direction:column;gap:4px}.stats span br{display:none}.stats span{font-size:.8rem}}
+  .quote span{white-space:nowrap}
+  .reel{margin:16px -16px 4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .reel-track{display:flex;gap:10px;width:max-content;animation:reel 60s linear infinite}
+  .reel:hover .reel-track{animation-play-state:paused}
+  .reel a{flex:0 0 auto;width:132px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#e9f0f8}
+  @media (min-width:720px){.reel a{width:168px}}
+  .reel img{width:100%;height:100%;object-fit:cover}
+  @keyframes reel{to{transform:translateX(-50%)}}
   .filters{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0;border-bottom:1px solid transparent}
   .filters.stuck{border-bottom-color:var(--line)}
   .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -119,7 +135,8 @@
   @keyframes wipeline{0%,15%{left:100%}45%,65%{left:0%}95%,100%{left:100%}}
   @media (prefers-reduced-motion:reduce){
     .rise{animation:none}
-    .pan img,.wipe .top,.wipe-line{animation:none}
+    .pan img,.wipe .top,.wipe-line,.reel-track{animation:none}
+    .reel{overflow-x:auto}
     .media img{transition:none}
   }
 </style>
@@ -136,8 +153,13 @@
 <main class="wrap">
   <div class="intro">
     <h1 class="rise" style="--d:.05s"><span class="nw">งานออกแบบและคลิปสั้น</span> <span class="nw">สำหรับร้านค้าและธุรกิจ</span><br><span class="nw">ส่งไฟล์ที่แก้ต่อได้ทุกงาน</span></h1>
-    <p class="proof rise" style="--d:.25s"><span class="star">★</span> 5.0 จาก <a href="https://fastwork.co/user/709jqv5b" target="_blank" rel="noopener">6 รีวิวบน Fastwork</a> จ้างแล้ว 5 ครั้ง</p>
-    <p class="quote rise" style="--d:.35s">“สุภาพ ทำงานดี ทำงานไว ติดต่อง่ายมาก” <span>ผู้จ้างบน Fastwork</span></p>
+    <div class="stats rise" style="--d:.25s">
+      <div><b>5.0<i>★</i></b><span>จาก <a href="https://fastwork.co/user/709jqv5b" target="_blank" rel="noopener">12 รีวิว</a><br>บน Fastwork</span></div>
+      <div><b>21</b><span>ออเดอร์<br>ที่ส่งงานแล้ว</span></div>
+      <div><b>4</b><span>ลูกค้า<br>กลับมาจ้างซ้ำ</span></div>
+    </div>
+    <p class="quote rise" style="--d:.35s">“เข้าใจงาน สุภาพ ใจเย็น และเป็นมืออาชีพ ทำงานเร็วมากแม้จะอยู่ในทามไลน์ที่ไม่มีช่องให้ผิดพลาด” <span>ผู้จ้างบน Fastwork</span></p>
+    <div class="reel rise" style="--d:.4s" aria-label="ตัวอย่างผลงาน"><div class="reel-track"><a href="#print"><img src="assets/w/menu_ushi.jpg" width="640" height="800" alt="เมนูร้านสเต็ก" loading="lazy"></a><a href="#cover"><img src="assets/w/cover_novel.jpg" width="640" height="800" alt="ปกนิยายรัก" loading="lazy"></a><a href="#product"><img src="assets/w/pack_nuan.jpg" width="640" height="800" alt="แพ็กเกจสกินแคร์" loading="lazy"></a><a href="#doc"><img src="assets/w/doc_torok.jpg" width="640" height="800" alt="นิตยสารท่องเที่ยว" loading="lazy"></a><a href="#motion"><img src="assets/w/v_motion_plan_to_house.jpg" width="640" height="800" alt="คลิปแบบแปลนเป็นบ้าน" loading="lazy"></a><a href="#brand"><img src="assets/w/brand_jedkrueng.jpg" width="640" height="800" alt="โลโก้คาเฟ่" loading="lazy"></a><a href="#print"><img src="assets/w/poster_cafe.jpg" width="640" height="800" alt="โปสเตอร์ร้านกาแฟ" loading="lazy"></a><a href="#infographic"><img src="assets/w/info_03.jpg" width="640" height="800" alt="อินโฟกราฟิก" loading="lazy"></a><a href="#retouch"><img src="assets/w/retouch_cake.jpg" width="640" height="800" alt="รีทัชเค้ก" loading="lazy"></a><a href="#doc"><img src="assets/w/doc_gov.jpg" width="640" height="800" alt="รายงานประจำปี" loading="lazy"></a><a href="#product"><img src="assets/w/v_product_box_unfold.jpg" width="640" height="800" alt="กล่องคลี่" loading="lazy"></a><a href="#print"><img src="assets/w/poster_wine.jpg" width="640" height="800" alt="โปสเตอร์ไวน์" loading="lazy"></a><a href="#print" aria-hidden="true" tabindex="-1"><img src="assets/w/menu_ushi.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#cover" aria-hidden="true" tabindex="-1"><img src="assets/w/cover_novel.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#product" aria-hidden="true" tabindex="-1"><img src="assets/w/pack_nuan.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#doc" aria-hidden="true" tabindex="-1"><img src="assets/w/doc_torok.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#motion" aria-hidden="true" tabindex="-1"><img src="assets/w/v_motion_plan_to_house.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#brand" aria-hidden="true" tabindex="-1"><img src="assets/w/brand_jedkrueng.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#print" aria-hidden="true" tabindex="-1"><img src="assets/w/poster_cafe.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#infographic" aria-hidden="true" tabindex="-1"><img src="assets/w/info_03.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#retouch" aria-hidden="true" tabindex="-1"><img src="assets/w/retouch_cake.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#doc" aria-hidden="true" tabindex="-1"><img src="assets/w/doc_gov.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#product" aria-hidden="true" tabindex="-1"><img src="assets/w/v_product_box_unfold.jpg" width="640" height="800" alt="" loading="lazy"></a><a href="#print" aria-hidden="true" tabindex="-1"><img src="assets/w/poster_wine.jpg" width="640" height="800" alt="" loading="lazy"></a></div></div>
   </div>
 
   <div class="filters rise" id="filters" style="--d:.45s">
@@ -145,6 +167,7 @@
       <button data-f="all" aria-pressed="true">ทั้งหมด</button>
       <button data-f="brand" aria-pressed="false">โลโก้ แบรนด์</button>
       <button data-f="print" aria-pressed="false">เมนู งานพิมพ์</button>
+      <button data-f="cover" aria-pressed="false">ปก ภาพประกอบ</button>
       <button data-f="doc" aria-pressed="false">จัดรูปเล่ม รายงาน</button>
       <button data-f="retouch" aria-pressed="false">รีทัชรูป</button>
       <button data-f="product" aria-pressed="false">แพ็กเกจ ภาพสินค้า</button>
@@ -164,6 +187,7 @@
     <a class="card rise" style="--d:0.85s" data-cat="doc" href="assets/w/doc_torok_full.jpg" target="_blank"><div class="media"><img src="assets/w/doc_torok.jpg" width="640" height="800" alt="นิตยสารท่องเที่ยว เยาวราช"></div><div class="cap"><p class="biz">นิตยสารท่องเที่ยว</p><p class="idea"><span class="nw">เยาวราชตอนค่ำ</span> <span class="nw">เล่าด้วยภาพเต็มหน้า</span></p><p class="what"><span class="nw">จัดหน้านิตยสาร</span> <span class="nw">3 สเปรด</span></p></div></a>
     <a class="card rise" style="--d:0.92s" data-cat="print" href="assets/w/menu_ushi_full.jpg" target="_blank"><div class="media pan"><img src="assets/w/menu_ushi_tall.jpg" width="640" height="905" alt="เมนูร้านสเต็ก A4"></div><div class="cap"><p class="biz">ร้านสเต็ก</p><p class="idea"><span class="nw">ภาพเนื้อ</span> <span class="nw">นำทุกหมวด</span> <span class="nw">บนเมนูดำ</span></p><p class="what"><span class="nw">เมนู</span> <span class="nw">A4</span> <span class="nw">ไฟล์พร้อม</span> <span class="nw">ส่งโรงพิมพ์</span></p></div></a>
     <a class="card rise" style="--d:0.99s" data-cat="retouch" href="#beforeafter"><div class="media wipe"><img src="assets/w/ba_after_45.jpg" width="640" height="800" alt="ภาพในร้านหลังปรับแสง"><img class="top" src="assets/w/ba_before_45.jpg" width="640" height="800" alt="ภาพในร้านก่อนปรับแสง"><span class="wipe-line"></span><span class="badge">ก่อน → หลัง</span></div><div class="cap"><p class="biz">ร้านอาหาร</p><p class="idea"><span class="nw">ร้านเดิม</span> <span class="nw">แสงใหม่</span></p><p class="what"><span class="nw">ภาพในร้านมืด</span> <span class="nw">ปรับให้สว่าง</span></p></div></a>
+    <a class="card" data-cat="cover" href="assets/w/cover_novel_full.jpg" target="_blank"><div class="media pan"><img loading="lazy" src="assets/w/cover_novel_tall.jpg" width="640" height="960" alt="ปกนิยายรัก ภาพลายเส้นคู่พระนางคนละระเบียง"></div><div class="cap"><p class="biz">นิยายรัก</p><p class="idea"><span class="nw">พระนางคนละระเบียง</span> <span class="nw">ชื่อเรื่องตัวเขียน</span></p><p class="what">ปกนิยาย ภาพลายเส้น ไฟล์พร้อมพิมพ์</p></div></a>
     <a class="card" data-cat="brand" href="assets/w/brand_jedkrueng_full.jpg" target="_blank"><div class="media"><img src="assets/w/brand_jedkrueng.jpg" width="640" height="800" alt="แนวทางโลโก้คาเฟ่ 3 แบบและคู่มือแบรนด์"></div><div class="cap"><p class="biz">คาเฟ่</p><p class="idea"><span class="nw">เลข</span> <span class="nw">7</span> <span class="nw">กับเศษครึ่ง</span> <span class="nw">รวมเป็นตัวเดียว</span></p><p class="what"><span class="nw">โลโก้ 3 แนวทาง</span> <span class="nw">+ คู่มือแบรนด์</span></p></div></a>
     <a class="card" data-cat="print" href="assets/w/poster_cafe_full.jpg" target="_blank"><div class="media"><img src="assets/w/poster_cafe.jpg" width="640" height="800" alt="โปสเตอร์ร้านกาแฟเปิดสาขา"></div><div class="cap"><p class="biz">ร้านกาแฟ</p><p class="idea"><span class="nw">กาแฟหยดอยู่ใต้</span> <span class="nw">คำว่าเปิดแล้ว</span></p><p class="what"><span class="nw">โปสเตอร์เปิดสาขา</span></p></div></a>
     <a class="card" data-cat="video" href="assets/edit_postprod_ba.mp4" target="_blank"><div class="media"><img src="assets/w/v_edit_postprod_ba.jpg" width="640" height="800" alt="คลิปก่อนและหลังตัดต่อ"><video muted loop playsinline preload="none" data-src="assets/edit_postprod_ba_preview.mp4"></video><span class="badge">▶ 23 วิ</span></div><div class="cap"><p class="biz">ร้านอาหารริมทาง</p><p class="idea"><span class="nw">ฟุตเทจเดิมที่มีอยู่</span> <span class="nw">ตัดใหม่ให้น่าดู</span></p><p class="what"><span class="nw">ก่อน/หลังตัดต่อ</span> <span class="nw">ปรับสี</span> <span class="nw">เสียง</span> <span class="nw">ข้อความ</span></p></div></a>
@@ -218,11 +242,11 @@
   <section id="reviews">
     <h2><span class="nw">ผู้จ้างบน Fastwork</span> <span class="nw">ว่าอย่างไร</span></h2>
     <div class="reviews">
+      <blockquote>เข้าใจงาน สุภาพ ใจเย็น และเป็นมืออาชีพ ทำงานเร็วมากแม้จะอยู่ในทามไลน์ที่ไม่มีช่องให้ผิดพลาด</blockquote>
+      <blockquote>งานดี ละเอียด และรวดเร็ว</blockquote>
       <blockquote>สุภาพ ทำงานดี ทำงานไว ติดต่อง่ายมาก</blockquote>
-      <blockquote>งานดี ไวค่ะ</blockquote>
-      <blockquote>งานไวครับ</blockquote>
     </div>
-    <a class="more" href="https://fastwork.co/user/709jqv5b" target="_blank" rel="noopener">อ่านรีวิวทั้งหมดบน Fastwork</a>
+    <a class="more" href="https://fastwork.co/user/709jqv5b" target="_blank" rel="noopener">อ่านรีวิวทั้งหมด 12 รีวิวบน Fastwork</a>
   </section>
 
   <section id="how">
@@ -252,7 +276,7 @@
   var more=document.getElementById('more'), expanded=false;
   more.textContent='ดูผลงานทั้งหมด '+cards.length+' ชิ้น';
   more.addEventListener('click',function(){expanded=true;apply('all',false)});
-  var alias={logo:'brand',reviewclip:'video',subtitle:'video',featured:'all',moodboard:'all',menu:'print',report:'doc',annual:'doc',magazine:'doc'};
+  var alias={logo:'brand',reviewclip:'video',subtitle:'video',featured:'all',moodboard:'all',menu:'print',report:'doc',annual:'doc',magazine:'doc',book:'cover',novel:'cover',illustration:'cover'};
   btns.forEach(function(b){
     var f=b.dataset.f, n=f==='all'?cards.length:cards.filter(function(c){return c.dataset.cat===f}).length;
     var s=document.createElement('small'); s.textContent=n; b.appendChild(s);
@@ -298,7 +322,7 @@
   var ba=document.getElementById('ba');
   if(ba){var r=ba.querySelector('input');r.addEventListener('input',function(){ba.style.setProperty('--x',r.value+'%')})}
   function fromHash(){var h=location.hash.slice(1); apply(alias[h]||h||'all',false)}
-  fromHash(); window.addEventListener('hashchange',fromHash);
+  fromHash(); window.addEventListener('hashchange',function(){fromHash(); document.getElementById('filters').scrollIntoView({block:'start'})});
 })();
 </script>
 </body>
