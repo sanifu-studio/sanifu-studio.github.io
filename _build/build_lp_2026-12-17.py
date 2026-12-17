@@ -55,7 +55,8 @@ PAGES = [
     kicker="Company Profile · โปรไฟล์บริษัท",
     h1='รับทำ <span class="nw">Company Profile</span><br><em>แก้ต่อเองได้</em> <span class="nw">ใน PowerPoint</span>',
     lead="ส่งข้อมูลที่มีอยู่มาได้เลย จะเป็นโบรชัวร์เก่า เว็บไซต์ หรือไฟล์ Word ก็ได้ เราเรียบเรียงเรื่องใหม่ ทำกราฟและตารางขึ้นใหม่ให้เข้ากับเล่ม แล้วส่งเป็น PDF พร้อมพิมพ์ และ PowerPoint ที่แก้ข้อความเองได้ทุกหน้า",
-    fan=("slides", ["assets/lp/siam_01.jpg", "assets/lp/velara_03.jpg", "assets/lp/siam_07.jpg"]),
+    fan=("slides", ["assets/lp/siam_03.jpg", "assets/lp/siam_02.jpg"]),
+    wall=["assets/lp/siam_04.jpg","assets/lp/velara_02.jpg","assets/lp/siam_05.jpg","assets/lp/velara_04.jpg","assets/lp/velara_05.jpg","assets/lp/siam_06.jpg","assets/lp/velara_07.jpg","assets/lp/siam_08.jpg","assets/lp/siam_09.jpg","assets/lp/velara_08.jpg","assets/lp/siam_10.jpg","assets/lp/velara_09.jpg"],
     work_note="เปิดดูได้ทุกหน้า กดที่ภาพเพื่อดูเต็มจอ",
     decks=[("Siam Metalworks", "โรงงานเหล็ก · Company Profile 10 หน้า", slides("siam", 10), False),
            ("Velara", "คลินิกความงาม · Company Profile 10 หน้า", slides("velara", 10), False)],
@@ -89,7 +90,8 @@ PAGES = [
     kicker="พรีเซนเทชั่น · Pitch Deck",
     h1='รับทำพรีเซนเทชั่น<br>สไลด์ และ <em class="nw">Pitch Deck</em>',
     lead="สไลด์ขายงาน สไลด์ประชุม หรือเล่มขอทุน ออกแบบใหม่ตามเรื่องของคุณ ไม่ใช้เทมเพลต ตัวเลขทำเป็นกราฟที่อ่านจบในหน้าเดียว ได้ทั้ง PDF และ PowerPoint ที่แก้เองได้",
-    fan=("slides", ["assets/lp/horapa_01.jpg", "assets/lp/horapa_06.jpg", "assets/lp/horapa_03.jpg"]),
+    fan=("slides", ["assets/lp/horapa_06.jpg", "assets/lp/horapa_01.jpg"]),
+    wall=["assets/lp/horapa_02.jpg","assets/lp/siam_03.jpg","assets/lp/horapa_03.jpg","assets/lp/velara_03.jpg","assets/lp/horapa_04.jpg","assets/lp/siam_07.jpg","assets/lp/horapa_05.jpg","assets/lp/velara_08.jpg","assets/lp/horapa_08.jpg","assets/lp/siam_05.jpg","assets/lp/horapa_10.jpg","assets/lp/velara_06.jpg"],
     work_note="เปิดดูได้ทุกหน้า กดที่ภาพเพื่อดูเต็มจอ",
     decks=[("Horapa", "ระบบร้านอาหาร · Pitch Deck ระดมทุน 12 หน้า", slides("horapa", 12), False),
            ("หน้าตัวเลขและกราฟ", "รวมจากหลายงาน",
@@ -122,7 +124,8 @@ PAGES = [
     kicker="อินโฟกราฟิก",
     h1='รับทำอินโฟกราฟิก<br><em>ย่อข้อมูลยาว</em> <span class="nw">ให้อ่านจบในภาพเดียว</span>',
     lead="มีรายงาน ตาราง หรือผลสำรวจยาว ๆ ส่งมาได้เลย เราย่อยเรื่อง จัดลำดับ และวาดกราฟใหม่ ได้ภาพสำหรับโพสต์ พิมพ์โปสเตอร์ หรือใส่ในเอกสาร พร้อมไฟล์เวกเตอร์ที่แก้ข้อความได้",
-    fan=("tall", ["assets/lp/info_04.jpg", "assets/lp/info_01.jpg", "assets/lp/info_09.jpg"]),
+    fan=("tall", ["assets/lp/info_01.jpg", "assets/lp/info_03.jpg", "assets/lp/info_02.jpg"]),
+    wall=["assets/lp/info_01.jpg","assets/lp/info_02.jpg","assets/lp/info_03.jpg","assets/lp/info_04.jpg","assets/lp/info_05.jpg","assets/lp/info_06.jpg","assets/lp/info_09.jpg","assets/lp/info_08.jpg"],
     work_note="กดที่ภาพเพื่อดูเต็มจอ",
     decks=[("อินโฟกราฟิก 7 ชิ้น", "หลายธุรกิจ ทุกชิ้นขยายพิมพ์ได้ ท้ายแถวเป็นภาพจำลองตอนพิมพ์",
             [(f"assets/lp/{k}.jpg", (a, b)) for k, a, b in INFOS], True)],
@@ -163,8 +166,14 @@ def page(p):
         f'<a href="{q["file"]}"' + (' aria-current="page"' if q is p else "") + f'>{q["nav"]}</a>'
         for q in PAGES)
     fan_kind, fan_imgs = p["fan"]
-    fan = "".join(f'<img src="{s}" alt="" width="{1280 if fan_kind=="slides" else 933}" height="{720 if fan_kind=="slides" else 1400}"'
-                  + (' fetchpriority="high"' if i == 1 else "") + ">" for i, s in enumerate(fan_imgs))
+    W, H = (1280, 720) if fan_kind == "slides" else (933, 1400)
+    cls = ["f", "b", "c"]
+    stage = "".join(f'<img class="{cls[i]}" src="{s}" alt="" width="{W}" height="{H}"' + (' fetchpriority="high"' if i == 0 else "") + ">"
+                    for i, s in enumerate(fan_imgs))
+    wall = "".join(f'<img src="{s}" alt="ตัวอย่างงาน" width="{W}" height="{H}" loading="lazy">' for s in p["wall"])
+    quote = ('<figure class="quote"><div class="stars">★★★★★</div><blockquote>เข้าใจงาน สุภาพ ใจเย็น และเป็นมืออาชีพ '
+             'ทำงานเร็วมากแม้จะอยู่ในทามไลน์ที่ไม่มีช่องให้ผิดพลาด</blockquote>'
+             f'<figcaption>ผู้จ้างบน Fastwork · <a href="{PROFILE}" rel="noopener">อ่านทั้ง {STATS["reviews"]} รีวิว</a></figcaption></figure>')
     decks = ""
     for di, (name, sub, items, tall) in enumerate(p["decks"]):
         figs = ""
@@ -252,10 +261,13 @@ def page(p):
   <a class="btn btn-main" href="{p["gig"]}" rel="noopener">จ้างผ่าน Fastwork</a>
 </div></header>
 <main>
-<div class="wrap hero">
-  <div>
+<div class="heroband"><div class="wrap hero">
+  <div class="h-top">
     <span class="kicker">{e(p["kicker"])}</span>
     <h1>{p["h1"]}</h1>
+  </div>
+  <div class="stage {fan_kind}" aria-hidden="true">{stage}</div>
+  <div class="h-bot">
     <p class="lead">{e(p["lead"])}</p>
     <div class="actions">
       <a class="btn btn-main" href="{p["gig"]}" rel="noopener">ดูหน้าขายบน Fastwork</a>
@@ -267,8 +279,8 @@ def page(p):
       <div class="stat"><b>{STATS["repeat"]}</b><span>ลูกค้า<br>กลับมาจ้างซ้ำ</span></div>
     </div>
   </div>
-  <div class="fan {fan_kind}" aria-hidden="true">{fan}</div>
-</div>
+</div></div>
+<div class="wallband"><div class="wall {fan_kind}">{wall}</div><p class="wall-note">กดที่ภาพเพื่อดูเต็มจอ · เลื่อนลงไปดูทั้งเล่ม</p></div>
 
 <section class="alt" id="work"><div class="wrap">
   <div class="sh"><h2><span class="num">01</span>ตัวอย่างงาน</h2><p>{e(p["work_note"])}</p></div>
@@ -277,7 +289,7 @@ def page(p):
 
 <section><div class="wrap">
   <div class="sh"><h2><span class="num">02</span>{e(p["tiles_title"])}</h2><p>{e(p["tiles_note"])}</p></div>
-  <div class="grid4">{tiles}</div>
+  <div class="tiles n{len(p["tiles"])}">{tiles}</div>
 </div></section>
 
 <section class="alt" id="price"><div class="wrap">
@@ -291,7 +303,7 @@ def page(p):
 </div></section>
 
 <section class="alt"><div class="wrap faqgrid">
-  <div class="sh"><h2><span class="num">05</span>คำถามที่พบบ่อย</h2><p>ไม่เจอคำตอบที่ต้องการ ถามในแชท Fastwork ได้เลย</p></div>
+  <div class="faqside"><div class="sh"><h2><span class="num">05</span>คำถามที่พบบ่อย</h2><p>ไม่เจอคำตอบที่ต้องการ ถามในแชท Fastwork ได้เลย</p></div>{quote}</div>
   <div class="faq">{faq}</div>
 </div></section>
 
@@ -310,7 +322,7 @@ def page(p):
 <script>
 (function(){{
   var d=document.getElementById('zoom'),im=d.querySelector('img');
-  document.querySelectorAll('.strip img').forEach(function(i){{
+  document.querySelectorAll('.strip img, .wall img').forEach(function(i){{
     i.addEventListener('click',function(){{if(!d.showModal)return;im.src=i.src;im.alt=i.alt;d.showModal();}});
   }});
   d.addEventListener('click',function(ev){{if(ev.target===d)d.close();}});
